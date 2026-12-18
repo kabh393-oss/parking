@@ -19,9 +19,9 @@ Copy-Item "$aqui\tarraco-windows.conf"      "$desti\tarraco.conf" -Force
 Copy-Item "$mqtt\mosquitto\acl"             "$desti\acl"          -Force
 foreach ($f in "passwd","ca.crt","server.crt","server.key") { Copy-Item "$mqtt\certs\$f" "$desti\$f" -Force }
 
-# 2. Tallafocs: obrir el 8883 només per a xarxes privades
+# 2. Tallafocs: obrir el 8883 (també si Windows marca la wifi de classe com a pública)
 if (-not (Get-NetFirewallRule -DisplayName "Tarraco MQTT 8883" -ErrorAction SilentlyContinue)) {
-  New-NetFirewallRule -DisplayName "Tarraco MQTT 8883" -Direction Inbound -Protocol TCP -LocalPort 8883 -Action Allow -Profile Private,Domain | Out-Null
+  New-NetFirewallRule -DisplayName "Tarraco MQTT 8883" -Direction Inbound -Protocol TCP -LocalPort 8883 -Action Allow -Profile Any | Out-Null
 }
 
 # 3. IP del portàtil a la wifi i config.py de la placa
